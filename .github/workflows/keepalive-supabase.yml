@@ -1,0 +1,17 @@
+name: ParkBox Supabase Keepalive
+
+on:
+  schedule:
+    - cron: '0 13 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping seguro a Supabase (ping_keepalive)
+        run: |
+          curl -fsS -X POST "https://ngouigfotexybbkxtwcg.supabase.co/rest/v1/rpc/ping_keepalive" \
+            -H "apikey: sb_publishable_AgCfmiorpAzgSKMD4xtvrg_uii48dmY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
